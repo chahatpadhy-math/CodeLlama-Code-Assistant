@@ -1,111 +1,180 @@
 # CodeLlama + Ollama Code Assistant
 
-A local coding assistant built with **CodeLlama**, **Ollama**, Python, and Streamlit.
-It supports code generation, code explanation, debugging, and code optimization.
+## Project Overview
 
-## Assignment coverage
+A local AI-powered coding assistant built using CodeLlama, Ollama, Python, and Streamlit.
 
-### Part 1 — Working with CodeLlama & Ollama
-- Task 1: Install Ollama, pull `codellama:7b`, and verify the model.
-- Task 2: `assistant.py` sends prompts to Ollama's local generate endpoint.
-- Task 3: Reusable methods provide code generation, explanation, debugging, and optimization.
+The application helps users perform four major coding tasks:
 
-### Part 2 — Building CodeLlama Application
-- Task 4: `app.py` provides a Streamlit text area, task dropdown, and clear model response.
-- Task 5: `prompts.py` contains separate structured templates for each task type.
+1. Code Generation
+2. Code Explanation
+3. Code Debugging
+4. Code Optimization
+
+The project uses a locally running CodeLlama model through Ollama, avoiding paid API dependencies.
+
+## Technologies Used
+
+- Python
+- CodeLlama 7B
+- Ollama
+- Streamlit
+- Requests
+- VS Code
+
+## Project Features
+
+### 1. Code Generation
+Generates Python code based on user instructions.
+
+### 2. Code Explanation
+Explains Python code in simple language.
+
+### 3. Code Debugging
+Identifies errors and suggests corrected code.
+
+### 4. Code Optimization
+Improves code readability and efficiency.
+
+## Project Structure
+
+```text
+CodeLlama_Ollama_Assignment/
+│
+├── app.py
+├── assistant.py
+├── prompts.py
+├── test_connection.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── venv/
+```
+
+Note: The virtual environment and Git internal files are not included in the GitHub submission.
 
 ## Requirements
-- Windows, macOS, or Linux
+
 - Python 3.10 or newer
-- Ollama installed and running
+- Ollama installed
 - CodeLlama model downloaded
+- VS Code (recommended)
 
-## Setup (Windows PowerShell)
+## Installation and Setup
 
-Open this folder in VS Code. Open Terminal > New Terminal and run:
+### Step 1: Create a virtual environment
 
 ```powershell
 python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation, run this once in the current terminal and activate again:
+### Step 2: Activate the environment
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\venv\Scripts\Activate.ps1
 ```
 
-## Install and verify CodeLlama
+### Step 3: Install dependencies
 
-Install Ollama from https://ollama.com/download and open it.
-Then run:
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Step 4: Install CodeLlama
+
+Install Ollama from:
+
+https://ollama.com/download
+
+Download the model:
 
 ```powershell
 ollama pull codellama:7b
+```
+
+Verify the model:
+
+```powershell
 ollama list
-ollama run codellama:7b
 ```
 
-At the model prompt, type:
-
-```text
-Write a Python function to check whether a number is prime.
-```
-
-Exit the model chat with `/bye`.
-
-Check the Python connection:
+### Step 5: Test Ollama connection
 
 ```powershell
 python test_connection.py
 ```
 
-Ollama normally listens at `http://localhost:11434`.
+## Run the Application
 
-## Run the Streamlit application
+Start the Streamlit application:
 
 ```powershell
 streamlit run app.py
 ```
 
-Streamlit will display a local URL, usually `http://localhost:8501`.
-Open it in your browser.
+Open the local URL displayed in the terminal, usually:
 
-## Test all four app tasks
+http://localhost:8501
 
-1. **Generate Code** — `Write a Python function to check whether a number is prime.`
-2. **Explain Code** — paste:
-   ```python
-   def square(x):
-       return x * x
-   ```
-3. **Debug Code** — paste:
-   ```python
-   numbers = [1, 2, 3]
-   print(numbers[3])
-   ```
-   Ask it to identify and fix the error.
-4. **Optimize Code** — paste a working Python loop or function and ask for a more readable or efficient version.
+Ensure Ollama is running before using the application.
 
-## Hardware note
+## Testing and Validation
 
-`codellama:7b` is a relatively large model. On a computer with 8 GB RAM, generation may be slow or the model may fail to load if other applications use too much memory. Close unnecessary applications. If the 7B model cannot run, you can temporarily test the app with a smaller model already installed in Ollama by changing the model name in the Streamlit sidebar. For assignment submission, follow the required `codellama:7b` model instruction.
+All four application features have been tested successfully.
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Code Generation | Generates code | PASS |
+| Code Explanation | Explains code | PASS |
+| Code Debugging | Identifies and fixes errors | PASS |
+| Code Optimization | Improves code | PASS |
+
+**Overall Testing Result: All four test cases passed successfully.**
+
+## Hardware Considerations
+
+CodeLlama 7B requires sufficient system memory.
+
+On computers with 8 GB RAM, responses may take longer. Close unnecessary applications to improve performance.
 
 ## Troubleshooting
 
-- **Connection refused:** Open Ollama. If required, run `ollama serve` in another terminal.
-- **Model not found:** Run `ollama pull codellama:7b`.
-- **Python package missing:** Activate `venv`, then run `pip install -r requirements.txt`.
-- **PowerShell activation blocked:** Use the process-scoped execution policy command in Setup.
-- **Slow response:** 7B models can take time, especially on CPU.
+**1. Ollama connection error**
 
-## Files
+Make sure Ollama is running. If necessary, execute:
 
-- `app.py` — Streamlit interface
-- `assistant.py` — Ollama connection and assistant functions
-- `prompts.py` — prompt templates
-- `test_connection.py` — connection/model verification
-- `requirements.txt` — Python dependencies
+```powershell
+ollama serve
+```
+
+**2. Model not found**
+
+```powershell
+ollama pull codellama:7b
+```
+
+**3. Missing Python dependencies**
+
+```powershell
+pip install -r requirements.txt
+```
+
+**4. Slow response**
+
+CodeLlama 7B can take time to generate responses, especially on CPU-based systems.
+
+## Conclusion
+
+The CodeLlama + Ollama Code Assistant successfully demonstrates the use of locally hosted Large Language Models for coding assistance.
+
+The application implements and successfully tests code generation, explanation, debugging, and optimization using Python, Ollama, and Streamlit.
+
+This project demonstrates practical knowledge of Generative AI, prompt engineering, local LLM integration, and application development.
